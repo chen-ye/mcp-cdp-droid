@@ -1,0 +1,77 @@
+# Implementation Plan - Core MCP Server Setup
+
+## Phase 1: Environment & Connectivity
+
+- [ ] Task: Project Initialization
+    - [ ] Initialize `package.json` with ESM support.
+    - [ ] Install dependencies: `commander`, `inquirer`, `@modelcontextprotocol/sdk`, `chrome-remote-interface`, `zod`, `execa` (for better shell execution).
+    - [ ] Configure `eslint` and `prettier` (or standard style) per guidelines.
+    - [ ] Create basic directory structure (`src/`, `bin/`).
+
+- [ ] Task: ADB Wrapper Implementation
+    - [ ] Create `src/utils/adb.js` module.
+    - [ ] Implement `checkAdbInstalled()`: Verify `adb` binary exists.
+    - [ ] Implement `adbPair(ip, port, code)`: Wrapper for `adb pair`.
+    - [ ] Implement `adbConnect(ip, port)`: Wrapper for `adb connect`.
+    - [ ] Implement `adbForward(localPort, remoteSocket)`: Wrapper for `adb forward`.
+    - [ ] Add unit tests for ADB command construction (mocking `execa`).
+
+- [ ] Task: CLI Wizard (Setup Command)
+    - [ ] Create `src/commands/setup.js`.
+    - [ ] Use `inquirer` to prompt for Pairing IP/Port & Code.
+    - [ ] Use `inquirer` to prompt for Connect IP/Port.
+    - [ ] Chain ADB wrapper functions to execute the flow.
+    - [ ] Store successful configuration (if needed, or just rely on ADB state).
+    - [ ] Verify connection to `localhost:9222/json/version` (using `fetch`).
+
+- [ ] Task: Conductor - User Manual Verification 'Environment & Connectivity' (Protocol in workflow.md)
+
+## Phase 2: MCP Server & CDP Integration
+
+- [ ] Task: CDP Client Wrapper
+    - [ ] Create `src/lib/chrome.js`.
+    - [ ] Implement `connectToChrome()`: Connects via `chrome-remote-interface`.
+    - [ ] Handle connection lifecycle (ensure cleanup).
+    - [ ] Add tests mocking the CDP connection.
+
+- [ ] Task: Tool Implementation - List Tabs
+    - [ ] Define Zod schema for `list_tabs` (empty object).
+    - [ ] Implement handler using CDP `Target.getTargets` or `/json/list`.
+    - [ ] Add integration test (mocking CDP response).
+
+- [ ] Task: Tool Implementation - Create Tab
+    - [ ] Define Zod schema for `create_tab` (`{ url: string }`).
+    - [ ] Implement handler using CDP `Target.createTarget`.
+    - [ ] Add integration test.
+
+- [ ] Task: Tool Implementation - Close Tab
+    - [ ] Define Zod schema for `close_tab` (`{ tabId: string }`).
+    - [ ] Implement handler using CDP `Target.closeTarget`.
+    - [ ] Add integration test.
+
+- [ ] Task: MCP Server Assembly
+    - [ ] Create `src/server.js`.
+    - [ ] Initialize `McpServer` with Stdio transport.
+    - [ ] Register tools and bind handlers.
+    - [ ] Ensure `console.log` is NOT used for logging (interferes with Stdio); use `console.error` or a dedicated logger.
+
+- [ ] Task: Conductor - User Manual Verification 'MCP Server & CDP Integration' (Protocol in workflow.md)
+
+## Phase 3: Integration & Packaging
+
+- [ ] Task: CLI Entry Point
+    - [ ] Create `bin/mcp-cdp-droid.js`.
+    - [ ] Configure `commander` with `setup`, `start` (runs server), and `doctor` commands.
+    - [ ] Ensure executable permissions.
+    - [ ] Link locally (`npm link`) for testing.
+
+- [ ] Task: Structured Logging
+    - [ ] Implement a simple logger in `src/utils/logger.js`.
+    - [ ] Ensure logs are written to stderr.
+    - [ ] Format critical errors as JSON for agent parsability.
+
+- [ ] Task: Final Documentation & Polish
+    - [ ] Update `README.md` with usage instructions.
+    - [ ] Verify `doctor` command checks for ADB and Chrome connectivity.
+
+- [ ] Task: Conductor - User Manual Verification 'Integration & Packaging' (Protocol in workflow.md)
