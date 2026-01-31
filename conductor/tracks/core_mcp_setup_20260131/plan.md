@@ -26,7 +26,7 @@
 
 - [x] Task: Conductor - User Manual Verification 'Environment & Connectivity' (Protocol in workflow.md)
 
-## Phase 2: MCP Server & CDP Integration
+## Phase 2: MCP Server ## Phase 2: MCP Server & CDP Integration CDP Integration [checkpoint: 4293a98]
 
 - [x] Task: CDP Client Wrapper (119dc2b)
     - [ ] Create `src/lib/chrome.js`.
