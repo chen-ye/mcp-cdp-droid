@@ -3,6 +3,7 @@ import { McpServer as SdkMcpServer } from '@modelcontextprotocol/sdk/server/mcp.
 import { listTabsHandler, listTabsSchema } from './tools/listTabs.ts';
 import { createTabHandler, createTabSchema } from './tools/createTab.ts';
 import { closeTabHandler, closeTabSchema } from './tools/closeTab.ts';
+import { deduplicateTabsHandler, deduplicateTabsSchema } from './tools/deduplicateTabs.ts';
 import type { Transport } from '@modelcontextprotocol/sdk/shared/transport.js';
 import { z } from 'zod';
 import { logger } from './utils/logger.ts';
@@ -52,6 +53,16 @@ export class McpServer {
         inputSchema: closeTabSchema,
       },
       closeTabHandler
+    );
+
+    this.server.registerTool(
+      'chrome_deduplicate_tabs',
+      {
+        title: 'Deduplicate Chrome Tabs',
+        description: 'Closes duplicate tabs with the same URL, keeping only the first instance.',
+        inputSchema: deduplicateTabsSchema,
+      },
+      deduplicateTabsHandler
     );
   }
 

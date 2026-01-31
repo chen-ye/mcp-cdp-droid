@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "mcp-cdp-droid": {
+      "command": "/data/data/com.termux/files/home/deckard/bin/mcp-cdp-droid.ts",
+      "args": [
+        "start"
+      ]
+    }
+  }
+}

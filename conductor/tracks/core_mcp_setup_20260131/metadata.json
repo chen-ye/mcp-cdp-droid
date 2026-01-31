@@ -1,8 +1,0 @@
-{
-  "track_id": "core_mcp_setup_20260131",
-  "type": "feature",
-  "status": "new",
-  "created_at": "2026-01-31T00:00:00Z",
-  "updated_at": "2026-01-31T00:00:00Z",
-  "description": "Build the core MCP server with an interactive setup wizard and basic tab management tools (list, create, close) to establish connectivity between Termux and Android Chrome."
-}

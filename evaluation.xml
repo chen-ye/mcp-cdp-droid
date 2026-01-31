@@ -1,0 +1,42 @@
+<evaluation>
+  <qa_pair>
+    <question>List all open Chrome tabs and verify if there is a tab with the title "Google". If yes, provide its ID.</question>
+    <answer>Returns the ID of the Google tab if found, or "No tabs found" if none.</answer>
+  </qa_pair>
+  <qa_pair>
+    <question>Open a new tab with the URL "https://www.wikipedia.org", then list all tabs to confirm it exists, and finally close it using its ID.</question>
+    <answer>The sequence should result in the tab being created, listed, and then closed.</answer>
+  </qa_pair>
+  <qa_pair>
+    <question>How many tabs are currently open in Chrome? Use the list tool to find out.</question>
+    <answer>The total count of open tabs.</answer>
+  </qa_pair>
+  <qa_pair>
+    <question>Create three new tabs with different URLs: "https://example.com", "https://example.org", and "https://example.net". List them to verify they are all open.</question>
+    <answer>Three new tabs should be present in the list.</answer>
+  </qa_pair>
+  <qa_pair>
+    <question>Find the tab with the URL "https://example.com" and close it.</question>
+    <answer>Confirms the closure of the specific tab.</answer>
+  </qa_pair>
+  <qa_pair>
+    <question>List the first 2 open tabs using pagination (limit=2, offset=0).</question>
+    <answer>Returns exactly two tabs.</answer>
+  </qa_pair>
+  <qa_pair>
+    <question>List the next 2 open tabs using pagination (limit=2, offset=2).</question>
+    <answer>Returns the next two tabs or fewer if end of list.</answer>
+  </qa_pair>
+  <qa_pair>
+    <question>Open a tab for "https://news.ycombinator.com", wait for it to load (simulated), and then close it.</question>
+    <answer>Tab creation and closure confirmation.</answer>
+  </qa_pair>
+  <qa_pair>
+    <question>Attempt to close a tab with a non-existent ID "invalid-id-999" and report the error message.</question>
+    <answer>Error message indicating the tab was not found.</answer>
+  </qa_pair>
+  <qa_pair>
+    <question>Retrieve the full list of tabs, identify duplicates by URL, and close all duplicate instances, keeping only the first one.</question>
+    <answer>Confirmation of closed duplicate tabs.</answer>
+  </qa_pair>
+</evaluation>

@@ -26,13 +26,14 @@ describe('MCP Server Assembly', () => {
     // Access the mocked instance of SdkMcpServer
     const sdkServer = serverInstance.server;
     
-    expect(sdkServer.registerTool).toHaveBeenCalledTimes(3);
+    expect(sdkServer.registerTool).toHaveBeenCalledTimes(4);
     
     // Verify tool names
     const registeredTools = (sdkServer.registerTool as any).mock.calls.map((call: any[]) => call[0]);
     expect(registeredTools).toContain('chrome_list_tabs');
     expect(registeredTools).toContain('chrome_create_tab');
     expect(registeredTools).toContain('chrome_close_tab');
+    expect(registeredTools).toContain('chrome_deduplicate_tabs');
   });
 
   it('should connect to transport on run', async () => {

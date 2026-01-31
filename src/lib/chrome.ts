@@ -7,7 +7,10 @@ import CDP from 'chrome-remote-interface';
  */
 export async function connectToChrome(): Promise<CDP.Client> {
   try {
-    const client = await CDP();
+    const client = await CDP({
+      host: '127.0.0.1',
+      port: 9222
+    });
     return client;
   } catch (err: any) {
     throw new Error(`CDP Connection Failed: ${err.message}. Is Chrome running and ADB forwarded?`);
