@@ -12,35 +12,49 @@ export async function setup(): Promise<void> {
     return;
   }
 
-  logger.log('Welcome to mcp-cdp-droid setup!');
-  logger.log('Please enable "Wireless Debugging" in Android Developer Options.');
+  console.log('Welcome to mcp-cdp-droid setup!');
+  console.log('Please enable "Wireless Debugging" in Android Developer Options.');
 
-  const pairing = await inquirer.prompt([
+  const { shouldPair } = await inquirer.prompt([
     {
-      type: 'input',
-      name: 'pairingHost',
-      message: 'Enter the Pairing IP address:',
-      default: '127.0.0.1',
-    },
-    {
-      type: 'input',
-      name: 'pairingPort',
-      message: 'Enter the Pairing Port:',
-    },
-    {
-      type: 'input',
-      name: 'pairingCode',
-      message: 'Enter the 6-digit Wi-Fi pairing code:',
+      type: 'confirm',
+      name: 'shouldPair',
+      message: 'Do you need to pair a new device (required for first-time setup)?',
+      default: false,
     },
   ]);
 
-  try {
-    logger.log(`Pairing with ${pairing.pairingHost}:${pairing.pairingPort}...`);
-    await adb.adbPair(pairing.pairingHost, pairing.pairingPort, pairing.pairingCode);
-    logger.log('Pairing successful!');
-  } catch (error: any) {
-    logger.error(`Pairing failed: ${error.message}`);
-    return;
+  let defaultIp = '127.0.0.1';
+
+  if (shouldPair) {
+    const pairing = await inquirer.prompt([
+      {
+        type: 'input',
+        name: 'pairingHost',
+        message: 'Enter the Pairing IP address:',
+        default: '127.0.0.1',
+      },
+      {
+        type: 'input',
+        name: 'pairingPort',
+        message: 'Enter the Pairing Port:',
+      },
+      {
+        type: 'input',
+        name: 'pairingCode',
+        message: 'Enter the 6-digit Wi-Fi pairing code:',
+      },
+    ]);
+
+    try {
+      logger.log(`Pairing with ${pairing.pairingHost}:${pairing.pairingPort}...`);
+      await adb.adbPair(pairing.pairingHost, pairing.pairingPort, pairing.pairingCode);
+      logger.log('Pairing successful!');
+      defaultIp = pairing.pairingHost;
+    } catch (error: any) {
+      logger.error(`Pairing failed: ${error.message}`);
+      return;
+    }
   }
 
   const connection = await inquirer.prompt([
@@ -48,7 +62,7 @@ export async function setup(): Promise<void> {
       type: 'input',
       name: 'connectHost',
       message: 'Enter the Wireless Debugging IP address (Connect IP):',
-      default: pairing.pairingHost,
+      default: defaultIp,
     },
     {
       type: 'input',
