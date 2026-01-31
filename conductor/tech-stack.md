@@ -8,6 +8,7 @@
 - **MCP Integration:** `@modelcontextprotocol/sdk` (Official SDK)
 - **Chrome Interaction:** `chrome-remote-interface` (Lightweight CDP client)
 - **Validation:** `zod` (Schema definition and input validation)
+- **Shell Execution:** `execa` (Robust child process management)
 
 ## CLI & User Experience
 - **Interactive Prompts:** `inquirer` (Setup wizard)
