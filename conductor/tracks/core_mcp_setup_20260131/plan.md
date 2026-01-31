@@ -1,6 +1,6 @@
 # Implementation Plan - Core MCP Server Setup
 
-## Phase 1: Environment & Connectivity
+## Phase 1: Environment ## Phase 1: Environment & Connectivity Connectivity [checkpoint: 213263f]
 
 - [ ] Task: Project Initialization (9c3d302)
     - [ ] Initialize `package.json` with ESM support.
