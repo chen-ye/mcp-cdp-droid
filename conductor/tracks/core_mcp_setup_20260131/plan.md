@@ -44,7 +44,7 @@
     - [ ] Implement handler using CDP `Target.createTarget`.
     - [ ] Add integration test.
 
-- [ ] Task: Tool Implementation - Close Tab
+- [x] Task: Tool Implementation - Close Tab (fe893f2)
     - [ ] Define Zod schema for `close_tab` (`{ tabId: string }`).
     - [ ] Implement handler using CDP `Target.closeTarget`.
     - [ ] Add integration test.
