@@ -9,11 +9,17 @@ export const createTabSchema = z.object({
  * Handler for the chrome_create_tab tool.
  */
 export async function createTabHandler(args: z.infer<typeof createTabSchema>) {
-  let client;
   try {
     const { url } = args;
-    client = await chrome.connectToChrome();
-    const target = await client.New({ url });
+    // Use HTTP endpoint instead of WebSocket for stability
+    const response = await fetch(`http://127.0.0.1:9222/json/new?${encodeURIComponent(url)}`);
+    
+    if (!response.ok) {
+      const text = await response.text();
+      throw new Error(`Failed to create tab: ${text}`);
+    }
+
+    const target = await response.json() as { id: string };
 
     const output = {
       id: target.id,
@@ -30,9 +36,5 @@ export async function createTabHandler(args: z.infer<typeof createTabSchema>) {
       content: [{ type: 'text', text: `Error: ${error.message}` }],
       isError: true,
     };
-  } finally {
-    if (client) {
-      await client.close();
-    }
   }
 }

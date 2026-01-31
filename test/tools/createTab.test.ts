@@ -1,42 +1,36 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { createTabHandler } from '../../src/tools/createTab.ts';
-import * as chrome from '../../src/lib/chrome.ts';
-
-vi.mock('../../src/lib/chrome.ts');
 
 describe('chrome_create_tab tool', () => {
   beforeEach(() => {
     vi.clearAllMocks();
+    global.fetch = vi.fn();
   });
 
   it('should create a new tab successfully with structured content', async () => {
     const mockNewTab = { id: 'new-tab-id' };
-    const mockClient = {
-      New: vi.fn().mockResolvedValue(mockNewTab),
-      close: vi.fn().mockResolvedValue()
-    };
-    
     // @ts-ignore
-    chrome.connectToChrome.mockResolvedValue(mockClient);
+    global.fetch.mockResolvedValue({
+      ok: true,
+      json: () => Promise.resolve(mockNewTab)
+    });
 
     const result = await createTabHandler({ url: 'https://example.com' });
     
     expect(result.content[0].text).toContain('Opened tab new-tab-id');
     expect(result.structuredContent).toEqual({ id: 'new-tab-id', url: 'https://example.com', status: 'created' });
-    
-    expect(mockClient.New).toHaveBeenCalledWith({ url: 'https://example.com' });
-    expect(mockClient.close).toHaveBeenCalled();
+    expect(global.fetch).toHaveBeenCalledWith(expect.stringContaining('https%3A%2F%2Fexample.com'));
   });
 
   it('should handle errors during tab creation', async () => {
     // @ts-ignore
-    chrome.connectToChrome.mockResolvedValue({
-      New: vi.fn().mockRejectedValue(new Error('Creation failed')),
-      close: vi.fn().mockResolvedValue()
+    global.fetch.mockResolvedValue({
+      ok: false,
+      text: () => Promise.resolve('Error creating tab')
     });
     
     const result = await createTabHandler({ url: 'https://example.com' });
     expect(result.isError).toBe(true);
-    expect(result.content[0].text).toContain('Error: Creation failed');
+    expect(result.content[0].text).toContain('Error: Failed to create tab: Error creating tab');
   });
 });

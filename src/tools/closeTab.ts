@@ -9,11 +9,15 @@ export const closeTabSchema = z.object({
  * Handler for the chrome_close_tab tool.
  */
 export async function closeTabHandler(args: z.infer<typeof closeTabSchema>) {
-  let client;
   try {
     const { tabId } = args;
-    client = await chrome.connectToChrome();
-    await client.Close({ id: tabId });
+    // Use HTTP endpoint instead of WebSocket for stability
+    const response = await fetch(`http://127.0.0.1:9222/json/close/${tabId}`);
+    
+    if (!response.ok) {
+      const text = await response.text();
+      throw new Error(`Failed to close tab ${tabId}: ${text}`);
+    }
 
     const output = {
       id: tabId,
@@ -29,9 +33,5 @@ export async function closeTabHandler(args: z.infer<typeof closeTabSchema>) {
       content: [{ type: 'text', text: `Error: ${error.message}` }],
       isError: true,
     };
-  } finally {
-    if (client) {
-      await client.close();
-    }
   }
 }
