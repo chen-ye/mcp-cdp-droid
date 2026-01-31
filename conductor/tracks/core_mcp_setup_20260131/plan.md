@@ -2,7 +2,7 @@
 
 ## Phase 1: Environment & Connectivity
 
-- [ ] Task: Project Initialization
+- [x] Task: Project Initialization (9c3d302)
     - [ ] Initialize `package.json` with ESM support.
     - [ ] Install dependencies: `commander`, `inquirer`, `@modelcontextprotocol/sdk`, `chrome-remote-interface`, `zod`, `execa` (for better shell execution).
     - [ ] Configure `eslint` and `prettier` (or standard style) per guidelines.
