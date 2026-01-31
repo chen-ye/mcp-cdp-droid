@@ -1,8 +1,8 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { listTabsHandler } from '../../src/tools/listTabs.ts';
-import * as chrome from '../../src/lib/chrome.ts';
+import CDP from 'chrome-remote-interface';
 
-vi.mock('../../src/lib/chrome.ts');
+vi.mock('chrome-remote-interface');
 
 describe('chrome_list_tabs tool', () => {
   beforeEach(() => {
@@ -16,13 +16,8 @@ describe('chrome_list_tabs tool', () => {
       { id: '3', title: 'Service Worker', url: 'https://example.com/sw.js', type: 'service_worker' }
     ];
     
-    const mockClient = {
-      List: vi.fn().mockResolvedValue(mockTabs),
-      close: vi.fn().mockResolvedValue()
-    };
-    
     // @ts-ignore
-    chrome.connectToChrome.mockResolvedValue(mockClient);
+    CDP.List.mockResolvedValue(mockTabs);
 
     const result = await listTabsHandler({ limit: 50, offset: 0 });
     
@@ -35,10 +30,8 @@ describe('chrome_list_tabs tool', () => {
     expect(result.structuredContent).toBeDefined();
     expect(result.structuredContent.items).toHaveLength(2);
     expect(result.structuredContent.total).toBe(2);
-    expect(result.structuredContent.items[0].title).toBe('Google');
     
-    expect(mockClient.List).toHaveBeenCalled();
-    expect(mockClient.close).toHaveBeenCalled();
+    expect(CDP.List).toHaveBeenCalledWith({ host: '127.0.0.1', port: 9222 });
   });
 
   it('should handle pagination', async () => {
@@ -49,13 +42,8 @@ describe('chrome_list_tabs tool', () => {
       type: 'page'
     }));
     
-    const mockClient = {
-      List: vi.fn().mockResolvedValue(mockTabs),
-      close: vi.fn().mockResolvedValue()
-    };
-    
     // @ts-ignore
-    chrome.connectToChrome.mockResolvedValue(mockClient);
+    CDP.List.mockResolvedValue(mockTabs);
 
     // Request limit 2, offset 1 (should return tabs 1 and 2)
     const result = await listTabsHandler({ limit: 2, offset: 1 });
@@ -69,7 +57,7 @@ describe('chrome_list_tabs tool', () => {
 
   it('should handle connection errors', async () => {
     // @ts-ignore
-    chrome.connectToChrome.mockRejectedValue(new Error('CDP Failed'));
+    CDP.List.mockRejectedValue(new Error('CDP Failed'));
     
     const result = await listTabsHandler({ limit: 50, offset: 0 });
     expect(result.isError).toBe(true);

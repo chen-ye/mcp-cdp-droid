@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import * as chrome from '../lib/chrome.ts';
+import CDP from 'chrome-remote-interface';
 
 export const listTabsSchema = z.object({
   limit: z.number().int().min(1).max(100).default(50).describe('Maximum number of tabs to return'),
@@ -10,10 +10,9 @@ export const listTabsSchema = z.object({
  * Handler for the chrome_list_tabs tool.
  */
 export async function listTabsHandler(args: z.infer<typeof listTabsSchema>) {
-  let client;
   try {
-    client = await chrome.connectToChrome();
-    const targets = await client.List();
+    // Use static List method which uses HTTP instead of WebSocket
+    const targets = await CDP.List({ host: '127.0.0.1', port: 9222 });
     
     // Filter for actual browser tabs (type 'page')
     const allTabs = targets
@@ -54,9 +53,5 @@ export async function listTabsHandler(args: z.infer<typeof listTabsSchema>) {
       content: [{ type: 'text', text: `Error: ${error.message}` }],
       isError: true,
     };
-  } finally {
-    if (client) {
-      await client.close();
-    }
   }
 }
