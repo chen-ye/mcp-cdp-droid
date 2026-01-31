@@ -2,7 +2,7 @@
 
 ## Core Runtime & Language
 - **Runtime:** Node.js (Latest stable version in Termux)
-- **Language:** JavaScript (ES Modules)
+- **Language:** TypeScript
 
 ## Primary Libraries
 - **MCP Integration:** `@modelcontextprotocol/sdk` (Official SDK)

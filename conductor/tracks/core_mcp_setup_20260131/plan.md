@@ -49,7 +49,7 @@
     - [ ] Implement handler using CDP `Target.closeTarget`.
     - [ ] Add integration test.
 
-- [ ] Task: MCP Server Assembly
+- [~] Task: MCP Server Assembly
     - [ ] Create `src/server.js`.
     - [ ] Initialize `McpServer` with Stdio transport.
     - [ ] Register tools and bind handlers.
