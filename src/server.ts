@@ -1,3 +1,4 @@
+import { logger } from './utils/logger.ts';
 import { Server } from '@modelcontextprotocol/sdk/server/index.js';
 import { CallToolRequestSchema, ListToolsRequestSchema } from '@modelcontextprotocol/sdk/types.js';
 import { listTabsHandler, listTabsSchema } from './tools/listTabs.ts';
@@ -95,6 +96,6 @@ export class McpServer {
    */
   async run(transport: Transport): Promise<void> {
     await this.server.connect(transport);
-    console.error('mcp-cdp-droid server running on Stdio...');
+    logger.error('mcp-cdp-droid server running on Stdio...');
   }
 }

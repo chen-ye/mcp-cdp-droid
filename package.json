@@ -5,7 +5,9 @@
   "main": "index.js",
   "scripts": {
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "start": "node bin/mcp-cdp-droid.ts start",
+    "setup": "node bin/mcp-cdp-droid.ts setup"
   },
   "keywords": [],
   "author": "",
@@ -31,5 +33,8 @@
     "prettier": "^3.8.1",
     "typescript": "^5.9.3",
     "vitest": "^4.0.18"
+  },
+  "bin": {
+    "mcp-cdp-droid": "bin/mcp-cdp-droid.ts"
   }
 }

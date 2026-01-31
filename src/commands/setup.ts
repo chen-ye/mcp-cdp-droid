@@ -1,3 +1,4 @@
+import { logger } from '../utils/logger.ts';
 import inquirer from 'inquirer';
 import * as adb from '../utils/adb.ts';
 
@@ -7,12 +8,12 @@ import * as adb from '../utils/adb.ts';
 export async function setup(): Promise<void> {
   const isAdbInstalled = await adb.checkAdbInstalled();
   if (!isAdbInstalled) {
-    console.error('Error: ADB is not installed. Please install android-tools using "pkg install android-tools".');
+    logger.error('Error: ADB is not installed. Please install android-tools using "pkg install android-tools".');
     return;
   }
 
-  console.log('Welcome to mcp-cdp-droid setup!');
-  console.log('Please enable "Wireless Debugging" in Android Developer Options.');
+  logger.log('Welcome to mcp-cdp-droid setup!');
+  logger.log('Please enable "Wireless Debugging" in Android Developer Options.');
 
   const pairing = await inquirer.prompt([
     {
@@ -34,11 +35,11 @@ export async function setup(): Promise<void> {
   ]);
 
   try {
-    console.log(`Pairing with ${pairing.pairingHost}:${pairing.pairingPort}...`);
+    logger.log(`Pairing with ${pairing.pairingHost}:${pairing.pairingPort}...`);
     await adb.adbPair(pairing.pairingHost, pairing.pairingPort, pairing.pairingCode);
-    console.log('Pairing successful!');
+    logger.log('Pairing successful!');
   } catch (error: any) {
-    console.error(`Pairing failed: ${error.message}`);
+    logger.error(`Pairing failed: ${error.message}`);
     return;
   }
 
@@ -57,35 +58,35 @@ export async function setup(): Promise<void> {
   ]);
 
   try {
-    console.log(`Connecting to ${connection.connectHost}:${connection.connectPort}...`);
+    logger.log(`Connecting to ${connection.connectHost}:${connection.connectPort}...`);
     await adb.adbConnect(connection.connectHost, connection.connectPort);
-    console.log('Connection successful!');
+    logger.log('Connection successful!');
   } catch (error: any) {
-    console.error(`Connection failed: ${error.message}`);
+    logger.error(`Connection failed: ${error.message}`);
     return;
   }
 
   try {
-    console.log('Establishing port forwarding (9222 -> localabstract:chrome_devtools_remote)...');
+    logger.log('Establishing port forwarding (9222 -> localabstract:chrome_devtools_remote)...');
     await adb.adbForward('9222', 'localabstract:chrome_devtools_remote');
-    console.log('Port forwarding established.');
+    logger.log('Port forwarding established.');
   } catch (error: any) {
-    console.error(`Port forwarding failed: ${error.message}`);
+    logger.error(`Port forwarding failed: ${error.message}`);
     return;
   }
 
   try {
-    console.log('Verifying connection to Chrome...');
+    logger.log('Verifying connection to Chrome...');
     const response = await fetch('http://localhost:9222/json/version');
     if (response.ok) {
       const data = await response.json() as { Browser: string };
-      console.log('Chrome DevTools is accessible!');
-      console.log(`Browser: ${data.Browser}`);
-      console.log('\nSetup complete! You can now start the MCP server.');
+      logger.log('Chrome DevTools is accessible!');
+      logger.log(`Browser: ${data.Browser}`);
+      logger.log('\nSetup complete! You can now start the MCP server.');
     } else {
       throw new Error(`Chrome returned status ${response.status}`);
     }
   } catch (error: any) {
-    console.error(`Verification failed: ${error.message}. Is Chrome running on the device?`);
+    logger.error(`Verification failed: ${error.message}. Is Chrome running on the device?`);
   }
 }
