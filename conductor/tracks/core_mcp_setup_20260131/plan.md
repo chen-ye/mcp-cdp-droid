@@ -2,13 +2,13 @@
 
 ## Phase 1: Environment & Connectivity
 
-- [x] Task: Project Initialization (9c3d302)
+- [ ] Task: Project Initialization (9c3d302)
     - [ ] Initialize `package.json` with ESM support.
     - [ ] Install dependencies: `commander`, `inquirer`, `@modelcontextprotocol/sdk`, `chrome-remote-interface`, `zod`, `execa` (for better shell execution).
     - [ ] Configure `eslint` and `prettier` (or standard style) per guidelines.
     - [ ] Create basic directory structure (`src/`, `bin/`).
 
-- [ ] Task: ADB Wrapper Implementation
+- [x] Task: ADB Wrapper Implementation (e0a77fd)
     - [ ] Create `src/utils/adb.js` module.
     - [ ] Implement `checkAdbInstalled()`: Verify `adb` binary exists.
     - [ ] Implement `adbPair(ip, port, code)`: Wrapper for `adb pair`.
