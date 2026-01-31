@@ -6,9 +6,7 @@ export const closeTabSchema = z.object({
 });
 
 /**
- * Handler for the close_tab tool.
- * @param {z.infer<typeof closeTabSchema>} args The tool arguments.
- * @returns {Promise<Object>} The MCP tool response.
+ * Handler for the chrome_close_tab tool.
  */
 export async function closeTabHandler(args: z.infer<typeof closeTabSchema>) {
   let client;
@@ -17,8 +15,14 @@ export async function closeTabHandler(args: z.infer<typeof closeTabSchema>) {
     client = await chrome.connectToChrome();
     await client.Close({ id: tabId });
 
+    const output = {
+      id: tabId,
+      status: 'closed'
+    };
+
     return {
       content: [{ type: 'text', text: `Closed tab ${tabId}` }],
+      structuredContent: output
     };
   } catch (error: any) {
     return {

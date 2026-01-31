@@ -6,9 +6,7 @@ export const createTabSchema = z.object({
 });
 
 /**
- * Handler for the create_tab tool.
- * @param {z.infer<typeof createTabSchema>} args The tool arguments.
- * @returns {Promise<Object>} The MCP tool response.
+ * Handler for the chrome_create_tab tool.
  */
 export async function createTabHandler(args: z.infer<typeof createTabSchema>) {
   let client;
@@ -17,8 +15,15 @@ export async function createTabHandler(args: z.infer<typeof createTabSchema>) {
     client = await chrome.connectToChrome();
     const target = await client.New({ url });
 
+    const output = {
+      id: target.id,
+      url: url,
+      status: 'created'
+    };
+
     return {
-      content: [{ type: 'text', text: `Opened tab ${target.id}` }],
+      content: [{ type: 'text', text: `Opened tab ${target.id} with URL ${url}` }],
+      structuredContent: output
     };
   } catch (error: any) {
     return {
