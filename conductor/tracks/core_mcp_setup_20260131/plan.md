@@ -28,7 +28,7 @@
 
 ## Phase 2: MCP Server & CDP Integration
 
-- [ ] Task: CDP Client Wrapper
+- [x] Task: CDP Client Wrapper (119dc2b)
     - [ ] Create `src/lib/chrome.js`.
     - [ ] Implement `connectToChrome()`: Connects via `chrome-remote-interface`.
     - [ ] Handle connection lifecycle (ensure cleanup).
