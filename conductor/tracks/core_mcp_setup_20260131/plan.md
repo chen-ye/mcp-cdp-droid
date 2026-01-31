@@ -39,7 +39,7 @@
     - [ ] Implement handler using CDP `Target.getTargets` or `/json/list`.
     - [ ] Add integration test (mocking CDP response).
 
-- [ ] Task: Tool Implementation - Create Tab
+- [x] Task: Tool Implementation - Create Tab (60bc8d5)
     - [ ] Define Zod schema for `create_tab` (`{ url: string }`).
     - [ ] Implement handler using CDP `Target.createTarget`.
     - [ ] Add integration test.
