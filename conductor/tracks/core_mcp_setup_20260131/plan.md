@@ -18,9 +18,13 @@
 
 - [x] Task: CLI Wizard (Setup Command) (1b32ebf)
     - [ ] Create `src/commands/setup.js`.
+    - [ ] Use `inquirer` to prompt for Pairing IP/Port & Code.
+    - [ ] Use `inquirer` to prompt for Connect IP/Port.
+    - [ ] Chain ADB wrapper functions to execute the flow.
+    - [ ] Store successful configuration (if needed, or just rely on ADB state).
+    - [ ] Verify connection to `localhost:9222/json/version` (using `fetch`).
 
-
-- [ ] Task: Conductor - User Manual Verification 'Environment & Connectivity' (Protocol in workflow.md)
+- [x] Task: Conductor - User Manual Verification 'Environment & Connectivity' (Protocol in workflow.md)
 
 ## Phase 2: MCP Server & CDP Integration
 
