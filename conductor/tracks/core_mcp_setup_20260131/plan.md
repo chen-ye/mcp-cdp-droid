@@ -34,7 +34,7 @@
     - [ ] Handle connection lifecycle (ensure cleanup).
     - [ ] Add tests mocking the CDP connection.
 
-- [ ] Task: Tool Implementation - List Tabs
+- [x] Task: Tool Implementation - List Tabs (078d2eb)
     - [ ] Define Zod schema for `list_tabs` (empty object).
     - [ ] Implement handler using CDP `Target.getTargets` or `/json/list`.
     - [ ] Add integration test (mocking CDP response).
