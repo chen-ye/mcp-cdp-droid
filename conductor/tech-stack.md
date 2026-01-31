@@ -16,6 +16,7 @@
 ## Infrastructure & Tooling
 - **Environment:** Termux (Android)
 - **Package Management:** `npm`
+- **Testing:** `vitest` (Unit and integration testing)
 - **External Dependencies:**
     - `android-tools` (Must be installed via `pkg install android-tools` in Termux for `adb` functionality).
     - `adb` (Requires manual setup for Wireless Debugging and port forwarding: `tcp:9222 -> localabstract:chrome_devtools_remote`).
