@@ -12,8 +12,8 @@ export async function setup(): Promise<void> {
     return;
   }
 
-  console.log('Welcome to mcp-cdp-droid setup!');
-  console.log('Please enable "Wireless Debugging" in Android Developer Options.');
+  logger.log('Welcome to mcp-cdp-droid setup!');
+  logger.log('Please enable "Wireless Debugging" in Android Developer Options.');
 
   const { shouldPair } = await inquirer.prompt([
     {
@@ -81,8 +81,9 @@ export async function setup(): Promise<void> {
   }
 
   try {
+    const deviceSerial = `${connection.connectHost}:${connection.connectPort}`;
     logger.log('Establishing port forwarding (9222 -> localabstract:chrome_devtools_remote)...');
-    await adb.adbForward('9222', 'localabstract:chrome_devtools_remote');
+    await adb.adbForward('9222', 'localabstract:chrome_devtools_remote', deviceSerial);
     logger.log('Port forwarding established.');
   } catch (error: any) {
     logger.error(`Port forwarding failed: ${error.message}`);

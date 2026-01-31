@@ -44,7 +44,7 @@ describe('setup command', () => {
     expect(adb.checkAdbInstalled).toHaveBeenCalled();
     expect(adb.adbPair).toHaveBeenCalledWith('192.168.1.10', '55555', '123456');
     expect(adb.adbConnect).toHaveBeenCalledWith('192.168.1.10', '44444');
-    expect(adb.adbForward).toHaveBeenCalledWith('9222', 'localabstract:chrome_devtools_remote');
+    expect(adb.adbForward).toHaveBeenCalledWith('9222', 'localabstract:chrome_devtools_remote', '192.168.1.10:44444');
     expect(global.fetch).toHaveBeenCalledWith('http://localhost:9222/json/version');
     expect(logger.log).toHaveBeenCalledWith(expect.stringContaining('Setup complete'));
   });
@@ -72,7 +72,7 @@ describe('setup command', () => {
     expect(adb.checkAdbInstalled).toHaveBeenCalled();
     expect(adb.adbPair).not.toHaveBeenCalled(); // Should NOT call pair
     expect(adb.adbConnect).toHaveBeenCalledWith('192.168.1.10', '44444');
-    expect(adb.adbForward).toHaveBeenCalledWith('9222', 'localabstract:chrome_devtools_remote');
+    expect(adb.adbForward).toHaveBeenCalledWith('9222', 'localabstract:chrome_devtools_remote', '192.168.1.10:44444');
     expect(logger.log).toHaveBeenCalledWith(expect.stringContaining('Setup complete'));
   });
 

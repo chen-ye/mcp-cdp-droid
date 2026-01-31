@@ -51,5 +51,11 @@ describe('adb utils', () => {
       await adbForward('9222', 'localabstract:chrome_devtools_remote');
       expect(execa).toHaveBeenCalledWith('adb', ['forward', 'tcp:9222', 'localabstract:chrome_devtools_remote']);
     });
+
+    it('should call adb forward with serial if provided', async () => {
+      execa.mockResolvedValueOnce({ exitCode: 0 });
+      await adbForward('9222', 'localabstract:chrome_devtools_remote', '192.168.1.5:5555');
+      expect(execa).toHaveBeenCalledWith('adb', ['-s', '192.168.1.5:5555', 'forward', 'tcp:9222', 'localabstract:chrome_devtools_remote']);
+    });
   });
 });

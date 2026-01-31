@@ -35,11 +35,29 @@ export async function adbConnect(ip: string, port: string): Promise<void> {
 }
 
 /**
+
  * Forwards a local TCP port to a remote socket on the Android device.
+
  * @param {string|number} localPort
+
  * @param {string} remoteSocket
+
+ * @param {string} [serial] Optional device serial to target.
+
  * @returns {Promise<void>}
+
  */
-export async function adbForward(localPort: string | number, remoteSocket: string): Promise<void> {
-  await execa('adb', ['forward', `tcp:${localPort}`, remoteSocket]);
+
+export async function adbForward(localPort: string | number, remoteSocket: string, serial?: string): Promise<void> {
+
+  const args = ['forward', `tcp:${localPort}`, remoteSocket];
+
+  if (serial) {
+
+    args.unshift('-s', serial);
+
+  }
+
+  await execa('adb', args);
+
 }
