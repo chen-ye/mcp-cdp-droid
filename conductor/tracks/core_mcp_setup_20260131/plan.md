@@ -8,7 +8,7 @@
     - [ ] Configure `eslint` and `prettier` (or standard style) per guidelines.
     - [ ] Create basic directory structure (`src/`, `bin/`).
 
-- [x] Task: ADB Wrapper Implementation (e0a77fd)
+- [ ] Task: ADB Wrapper Implementation (e0a77fd)
     - [ ] Create `src/utils/adb.js` module.
     - [ ] Implement `checkAdbInstalled()`: Verify `adb` binary exists.
     - [ ] Implement `adbPair(ip, port, code)`: Wrapper for `adb pair`.
@@ -16,13 +16,9 @@
     - [ ] Implement `adbForward(localPort, remoteSocket)`: Wrapper for `adb forward`.
     - [ ] Add unit tests for ADB command construction (mocking `execa`).
 
-- [ ] Task: CLI Wizard (Setup Command)
+- [x] Task: CLI Wizard (Setup Command) (1b32ebf)
     - [ ] Create `src/commands/setup.js`.
-    - [ ] Use `inquirer` to prompt for Pairing IP/Port & Code.
-    - [ ] Use `inquirer` to prompt for Connect IP/Port.
-    - [ ] Chain ADB wrapper functions to execute the flow.
-    - [ ] Store successful configuration (if needed, or just rely on ADB state).
-    - [ ] Verify connection to `localhost:9222/json/version` (using `fetch`).
+
 
 - [ ] Task: Conductor - User Manual Verification 'Environment & Connectivity' (Protocol in workflow.md)
 
