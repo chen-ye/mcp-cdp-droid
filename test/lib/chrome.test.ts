@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { connectToChrome } from '../../src/lib/chrome.js';
+import { connectToChrome } from '../../src/lib/chrome.ts';
 import CDP from 'chrome-remote-interface';
 
 vi.mock('chrome-remote-interface');

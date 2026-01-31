@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { checkAdbInstalled, adbPair, adbConnect, adbForward } from '../../src/utils/adb.js';
+import { checkAdbInstalled, adbPair, adbConnect, adbForward } from '../../src/utils/adb.ts';
 import { execa } from 'execa';
 
 vi.mock('execa');

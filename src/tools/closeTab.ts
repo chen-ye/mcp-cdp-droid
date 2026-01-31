@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import * as chrome from '../lib/chrome.js';
+import * as chrome from '../lib/chrome.ts';
 
 export const closeTabSchema = z.object({
   tabId: z.string().describe('The ID of the tab to close'),

@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { McpServer } from '../src/server.js';
+import { McpServer } from '../src/server.ts';
 import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js';
 
 vi.mock('@modelcontextprotocol/sdk/server/index.js', () => {

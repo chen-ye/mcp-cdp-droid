@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import * as chrome from '../lib/chrome.js';
+import * as chrome from '../lib/chrome.ts';
 
 export const createTabSchema = z.object({
   url: z.string().url().describe('The URL to open in the new tab'),

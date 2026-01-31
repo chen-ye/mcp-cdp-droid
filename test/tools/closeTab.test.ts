@@ -1,8 +1,8 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { closeTabHandler } from '../../src/tools/closeTab.js';
-import * as chrome from '../../src/lib/chrome.js';
+import { closeTabHandler } from '../../src/tools/closeTab.ts';
+import * as chrome from '../../src/lib/chrome.ts';
 
-vi.mock('../../src/lib/chrome.js');
+vi.mock('../../src/lib/chrome.ts');
 
 describe('close_tab tool', () => {
   beforeEach(() => {

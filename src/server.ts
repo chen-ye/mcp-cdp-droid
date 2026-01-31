@@ -1,8 +1,8 @@
 import { Server } from '@modelcontextprotocol/sdk/server/index.js';
 import { CallToolRequestSchema, ListToolsRequestSchema } from '@modelcontextprotocol/sdk/types.js';
-import { listTabsHandler, listTabsSchema } from './tools/listTabs.js';
-import { createTabHandler, createTabSchema } from './tools/createTab.js';
-import { closeTabHandler, closeTabSchema } from './tools/closeTab.js';
+import { listTabsHandler, listTabsSchema } from './tools/listTabs.ts';
+import { createTabHandler, createTabSchema } from './tools/createTab.ts';
+import { closeTabHandler, closeTabSchema } from './tools/closeTab.ts';
 import { Transport } from '@modelcontextprotocol/sdk/shared/transport.js';
 import { z } from 'zod';
 

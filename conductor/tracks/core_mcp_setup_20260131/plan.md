@@ -49,13 +49,13 @@
     - [ ] Implement handler using CDP `Target.closeTarget`.
     - [ ] Add integration test.
 
-- [x] Task: MCP Server Assembly (25cad9c)
-    - [ ] Create `src/server.js`.
+- [x] Task: MCP Server Assembly (d404452)
+    - [ ] Create `src/server.ts`.
     - [ ] Initialize `McpServer` with Stdio transport.
     - [ ] Register tools and bind handlers.
     - [ ] Ensure `console.log` is NOT used for logging (interferes with Stdio); use `console.error` or a dedicated logger.
 
-- [ ] Task: Conductor - User Manual Verification 'MCP Server & CDP Integration' (Protocol in workflow.md)
+- [x] Task: Conductor - User Manual Verification 'MCP Server & CDP Integration' (Protocol in workflow.md)
 
 ## Phase 3: Integration & Packaging
 

@@ -1,5 +1,5 @@
 import inquirer from 'inquirer';
-import * as adb from '../utils/adb.js';
+import * as adb from '../utils/adb.ts';
 
 /**
  * Runs the interactive CLI wizard to set up the ADB connection to Chrome.

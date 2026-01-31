@@ -1,8 +1,8 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { createTabHandler } from '../../src/tools/createTab.js';
-import * as chrome from '../../src/lib/chrome.js';
+import { createTabHandler } from '../../src/tools/createTab.ts';
+import * as chrome from '../../src/lib/chrome.ts';
 
-vi.mock('../../src/lib/chrome.js');
+vi.mock('../../src/lib/chrome.ts');
 
 describe('create_tab tool', () => {
   beforeEach(() => {

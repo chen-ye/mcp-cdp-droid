@@ -1,10 +1,10 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { setup } from '../../src/commands/setup.js';
+import { setup } from '../../src/commands/setup.ts';
 import inquirer from 'inquirer';
-import * as adb from '../../src/utils/adb.js';
+import * as adb from '../../src/utils/adb.ts';
 
 vi.mock('inquirer');
-vi.mock('../../src/utils/adb.js');
+vi.mock('../../src/utils/adb.ts');
 
 describe('setup command', () => {
   beforeEach(() => {
