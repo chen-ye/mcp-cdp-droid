@@ -28,6 +28,9 @@ describe('setup command', () => {
       .mockResolvedValueOnce({
         connectHost: '192.168.1.10',
         connectPort: '44444'
+      })
+      .mockResolvedValueOnce({
+        browserChoice: 'localabstract:chrome_devtools_remote'
       });
 
     adb.adbPair.mockResolvedValue();
@@ -57,6 +60,9 @@ describe('setup command', () => {
       .mockResolvedValueOnce({
         connectHost: '192.168.1.10',
         connectPort: '44444'
+      })
+      .mockResolvedValueOnce({
+        browserChoice: 'localabstract:chrome_devtools_remote'
       });
 
     adb.adbConnect.mockResolvedValue();
@@ -113,7 +119,8 @@ describe('setup command', () => {
     adb.checkAdbInstalled.mockResolvedValue(true);
     inquirer.prompt
       .mockResolvedValueOnce({ shouldPair: false })
-      .mockResolvedValueOnce({ connectHost: '127.0.0.1', connectPort: '5555' });
+      .mockResolvedValueOnce({ connectHost: '127.0.0.1', connectPort: '5555' })
+      .mockResolvedValueOnce({ browserChoice: 'localabstract:chrome_devtools_remote' });
     adb.adbPair.mockResolvedValue();
     adb.adbConnect.mockResolvedValue();
     adb.adbForward.mockRejectedValue(new Error('Forward failed'));
@@ -127,7 +134,8 @@ describe('setup command', () => {
     adb.checkAdbInstalled.mockResolvedValue(true);
     inquirer.prompt
       .mockResolvedValueOnce({ shouldPair: false })
-      .mockResolvedValueOnce({ connectHost: '127.0.0.1', connectPort: '5555' });
+      .mockResolvedValueOnce({ connectHost: '127.0.0.1', connectPort: '5555' })
+      .mockResolvedValueOnce({ browserChoice: 'localabstract:chrome_devtools_remote' });
     adb.adbPair.mockResolvedValue();
     adb.adbConnect.mockResolvedValue();
     adb.adbForward.mockResolvedValue();
@@ -135,6 +143,6 @@ describe('setup command', () => {
 
     await setup();
 
-    expect(logger.error).toHaveBeenCalledWith(expect.stringContaining('Verification failed: Chrome returned status 500'));
+    expect(logger.error).toHaveBeenCalledWith(expect.stringContaining('Verification failed: Browser returned status 500'));
   });
 });

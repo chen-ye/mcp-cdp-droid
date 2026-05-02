@@ -1,11 +1,11 @@
 import CDP from 'chrome-remote-interface';
 
 /**
- * Connects to the local Chrome instance via CDP.
+ * Connects to the local browser instance via CDP.
  * Assumes ADB port forwarding is already established on port 9222.
  * @returns {Promise<CDP.Client>} The CDP client.
  */
-export async function connectToChrome(): Promise<CDP.Client> {
+export async function connectToBrowser(): Promise<CDP.Client> {
   try {
     const client = await CDP({
       host: '127.0.0.1',
@@ -13,6 +13,6 @@ export async function connectToChrome(): Promise<CDP.Client> {
     });
     return client;
   } catch (err: any) {
-    throw new Error(`CDP Connection Failed: ${err.message}. Is Chrome running and ADB forwarded?`);
+    throw new Error(`CDP Connection Failed: ${err.message}. Is the browser running and ADB forwarded?`);
   }
 }

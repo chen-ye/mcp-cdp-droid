@@ -9,12 +9,12 @@ const program = new Command();
 
 program
   .name('mcp-cdp-droid')
-  .description('MCP server for controlling Android Chrome via CDP')
+  .description('MCP server for controlling Android browsers via CDP')
   .version('1.0.0');
 
 program
   .command('setup')
-  .description('Run the interactive setup wizard to connect to Android Chrome')
+  .description('Run the interactive setup wizard to connect to an Android browser')
   .action(async () => {
     try {
       await setup();

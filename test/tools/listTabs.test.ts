@@ -4,7 +4,7 @@ import CDP from 'chrome-remote-interface';
 
 vi.mock('chrome-remote-interface');
 
-describe('chrome_list_tabs tool', () => {
+describe('browser_list_tabs tool', () => {
   beforeEach(() => {
     vi.clearAllMocks();
   });

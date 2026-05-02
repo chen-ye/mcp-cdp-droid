@@ -82,8 +82,35 @@ export async function setup(): Promise<void> {
 
   try {
     const deviceSerial = `${connection.connectHost}:${connection.connectPort}`;
-    logger.log('Establishing port forwarding (9222 -> localabstract:chrome_devtools_remote)...');
-    await adb.adbForward('9222', 'localabstract:chrome_devtools_remote', deviceSerial);
+
+    const { browserChoice } = await inquirer.prompt([
+      {
+        type: 'list',
+        name: 'browserChoice',
+        message: 'Select the browser you want to target:',
+        choices: [
+          { name: 'Chrome (Stable/Beta/Dev)', value: 'localabstract:chrome_devtools_remote' },
+          { name: 'Microsoft Edge', value: 'localabstract:chrome_devtools_remote' },
+          { name: 'Custom Socket', value: 'custom' },
+        ],
+      },
+    ]);
+
+    let remoteSocket = browserChoice;
+    if (browserChoice === 'custom') {
+      const { customSocket } = await inquirer.prompt([
+        {
+          type: 'input',
+          name: 'customSocket',
+          message: 'Enter the remote socket name (e.g., localabstract:chrome_devtools_remote):',
+          default: 'localabstract:chrome_devtools_remote',
+        },
+      ]);
+      remoteSocket = customSocket;
+    }
+
+    logger.log(`Establishing port forwarding (9222 -> ${remoteSocket})...`);
+    await adb.adbForward('9222', remoteSocket, deviceSerial);
     logger.log('Port forwarding established.');
   } catch (error: any) {
     logger.error(`Port forwarding failed: ${error.message}`);
@@ -91,17 +118,17 @@ export async function setup(): Promise<void> {
   }
 
   try {
-    logger.log('Verifying connection to Chrome...');
+    logger.log('Verifying connection to browser...');
     const response = await fetch('http://localhost:9222/json/version');
     if (response.ok) {
-      const data = await response.json() as { Browser: string };
-      logger.log('Chrome DevTools is accessible!');
-      logger.log(`Browser: ${data.Browser}`);
+      const data = (await response.json()) as { Browser: string };
+      logger.log('Browser DevTools is accessible!');
+      logger.log(`Detected Browser: ${data.Browser}`);
       logger.log('\nSetup complete! You can now start the MCP server.');
     } else {
-      throw new Error(`Chrome returned status ${response.status}`);
+      throw new Error(`Browser returned status ${response.status}`);
     }
   } catch (error: any) {
-    logger.error(`Verification failed: ${error.message}. Is Chrome running on the device?`);
+    logger.error(`Verification failed: ${error.message}. Is the browser running on the device?`);
   }
 }

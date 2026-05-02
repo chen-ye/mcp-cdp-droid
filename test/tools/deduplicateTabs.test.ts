@@ -4,7 +4,7 @@ import CDP from 'chrome-remote-interface';
 
 vi.mock('chrome-remote-interface');
 
-describe('chrome_deduplicate_tabs tool', () => {
+describe('browser_deduplicate_tabs tool', () => {
   beforeEach(() => {
     vi.clearAllMocks();
     global.fetch = vi.fn();

@@ -1,6 +1,6 @@
 # mcp-cdp-droid
 
-MCP server for controlling Android Chrome via the Chrome DevTools Protocol (CDP) in Termux.
+MCP server for controlling Android browsers (Chrome, Edge, etc.) via the Chrome DevTools Protocol (CDP) in Termux.
 
 ## Prerequisites
 
@@ -16,7 +16,7 @@ MCP server for controlling Android Chrome via the Chrome DevTools Protocol (CDP)
     ```bash
     npm run setup # or node bin/mcp-cdp-droid.ts setup
     ```
-    Follow the prompts to enter the pairing code and ports.
+    Follow the prompts to enter the pairing code, ports, and select your target browser (Chrome or Edge).
 
 ## Usage
 
@@ -26,9 +26,10 @@ npm start # or node bin/mcp-cdp-droid.ts start
 ```
 
 ### Available Tools
-- `list_tabs`: List all open browser tabs (id, title, url).
-- `create_tab`: Open a new tab with a specific URL.
-- `close_tab`: Close a tab by its ID.
+- `browser_list_tabs`: List all open browser tabs (id, title, url).
+- `browser_create_tab`: Open a new tab with a specific URL.
+- `browser_close_tab`: Close a tab by its ID.
+- `browser_deduplicate_tabs`: Closes duplicate tabs with the same URL.
 
 ## Development
 

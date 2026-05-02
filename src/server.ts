@@ -26,9 +26,9 @@ export class McpServer {
 
   private registerTools() {
     this.server.registerTool(
-      'chrome_list_tabs',
+      'browser_list_tabs',
       {
-        title: 'List Chrome Tabs',
+        title: 'List Browser Tabs',
         description: 'List all open browser tabs on this device with pagination support.',
         inputSchema: listTabsSchema,
       },
@@ -36,9 +36,9 @@ export class McpServer {
     );
 
     this.server.registerTool(
-      'chrome_create_tab',
+      'browser_create_tab',
       {
-        title: 'Create Chrome Tab',
+        title: 'Create Browser Tab',
         description: 'Open a new tab with a specified URL.',
         inputSchema: createTabSchema,
       },
@@ -46,9 +46,9 @@ export class McpServer {
     );
 
     this.server.registerTool(
-      'chrome_close_tab',
+      'browser_close_tab',
       {
-        title: 'Close Chrome Tab',
+        title: 'Close Browser Tab',
         description: 'Close a specific tab by its ID.',
         inputSchema: closeTabSchema,
       },
@@ -56,9 +56,9 @@ export class McpServer {
     );
 
     this.server.registerTool(
-      'chrome_deduplicate_tabs',
+      'browser_deduplicate_tabs',
       {
-        title: 'Deduplicate Chrome Tabs',
+        title: 'Deduplicate Browser Tabs',
         description: 'Closes duplicate tabs with the same URL, keeping only the first instance.',
         inputSchema: deduplicateTabsSchema,
       },

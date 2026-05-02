@@ -1,7 +1,7 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { createTabHandler } from '../../src/tools/createTab.ts';
 
-describe('chrome_create_tab tool', () => {
+describe('browser_create_tab tool', () => {
   beforeEach(() => {
     vi.clearAllMocks();
     global.fetch = vi.fn();

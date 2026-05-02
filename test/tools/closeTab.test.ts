@@ -1,7 +1,7 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { closeTabHandler } from '../../src/tools/closeTab.ts';
 
-describe('chrome_close_tab tool', () => {
+describe('browser_close_tab tool', () => {
   beforeEach(() => {
     vi.clearAllMocks();
     global.fetch = vi.fn();

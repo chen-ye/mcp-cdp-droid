@@ -30,10 +30,10 @@ describe('MCP Server Assembly', () => {
     
     // Verify tool names
     const registeredTools = (sdkServer.registerTool as any).mock.calls.map((call: any[]) => call[0]);
-    expect(registeredTools).toContain('chrome_list_tabs');
-    expect(registeredTools).toContain('chrome_create_tab');
-    expect(registeredTools).toContain('chrome_close_tab');
-    expect(registeredTools).toContain('chrome_deduplicate_tabs');
+    expect(registeredTools).toContain('browser_list_tabs');
+    expect(registeredTools).toContain('browser_create_tab');
+    expect(registeredTools).toContain('browser_close_tab');
+    expect(registeredTools).toContain('browser_deduplicate_tabs');
   });
 
   it('should connect to transport on run', async () => {
